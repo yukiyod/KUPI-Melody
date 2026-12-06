@@ -1,0 +1,470 @@
+/* KUPI Melody
+   2026-12-06 Ver.01 */
+
+:root {
+  --background: #eeede8;
+  --text: #394750;
+  --subtext: #647782;
+  --border: #b9c4c7;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html, body {
+  margin: 0;
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  font-family:
+    "Hiragino Sans",
+    "Yu Gothic",
+    sans-serif;
+  background: var(--background);
+  color: var(--text);
+  overscroll-behavior: none;
+}
+
+button, input {
+  font: inherit;
+}
+
+button {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  cursor: pointer;
+}
+
+#app {
+  width: 100%;
+  max-width: 1600px;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: 18px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* タイトル */
+
+header {
+  text-align: center;
+}
+
+h1 {
+  font-size: clamp(21px, 3.2vw, 42px);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  margin: 4px 0;
+}
+
+header p {
+  font-size: clamp(12px, 1.6vw, 20px);
+  color: var(--subtext);
+  margin: 8px 0;
+}
+
+/* 音階の選択 */
+
+.scale-selector {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+}
+
+.scale-button {
+  width: min(25%, 180px);
+  padding: 12px;
+  border: 2px solid #c5cecf;
+  border-radius: 12px;
+  background: #faf9f5;
+  color: var(--text);
+  font-size: clamp(18px, 3vw, 32px);
+  font-weight: bold;
+}
+
+.scale-button[data-scale="0"].active {
+  background: #bdd3e5;
+  border-color: #809eaf;
+}
+
+.scale-button[data-scale="1"].active {
+  background: #c2d8c5;
+  border-color: #88a58e;
+}
+
+.scale-button[data-scale="2"].active {
+  background: #e4c9b3;
+  border-color: #b99b81;
+}
+
+.scale-button:disabled {
+  cursor: default;
+}
+
+#instruction {
+  text-align: center;
+  font-size: clamp(17px, 2.3vw, 28px);
+  font-weight: 600;
+  min-height: 1.5em;
+}
+
+/* 6つの音ボタン */
+
+#keyboard {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(5px, 1vw, 16px);
+  width: 100%;
+  flex: 1;
+}
+
+.note-button {
+  position: relative;
+  min-width: 0;
+  min-height: clamp(150px, 35vh, 350px);
+  border: 2px solid rgba(70,90,100,0.18);
+  border-radius: 16px;
+  background: var(--note-color);
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 6px;
+  box-shadow: 0 5px 0 rgba(60,75,85,0.12);
+  transition:
+    filter 0.12s,
+    transform 0.12s,
+    box-shadow 0.12s;
+}
+
+.note-button .note-name {
+  font-size: clamp(20px, 4vw, 56px);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.note-button .note-detail {
+  font-size: clamp(10px, 1.3vw, 17px);
+  color: var(--subtext);
+}
+
+.note-button.pressed {
+  transform: translateY(4px);
+  filter: brightness(1.1);
+  box-shadow:
+    0 1px 0 rgba(60,75,85,0.12),
+    0 0 16px rgba(255,255,255,0.9);
+}
+
+.note-button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* 音響設定 */
+
+.settings {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 8px 0;
+}
+
+.settings label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.settings input[type="range"] {
+  width: clamp(75px, 15vw, 220px);
+  accent-color: #819eae;
+}
+
+.settings input[type="number"] {
+  width: 65px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 5px;
+  color: var(--text);
+}
+
+.settings output {
+  font-size: 12px;
+  min-width: 54px;
+  color: var(--subtext);
+}
+
+.settings button,
+#teacherControls button {
+  background: #faf9f5;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 9px 14px;
+  font-size: 14px;
+}
+
+#audioStart {
+  background: #c7dbe6;
+}
+
+#muteSound.muted {
+  background: #e5c8bd;
+}
+
+#stopSound {
+  background: #dddeda;
+}
+
+footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--subtext);
+  font-size: 11px;
+}
+
+/* 投影画面 */
+
+.teacher #app {
+  gap: 8px;
+}
+
+.teacher #subtitle {
+  display: none;
+}
+
+.teacher #keyboard {
+  flex: initial;
+}
+
+.teacher .note-button {
+  min-height: clamp(50px, 10vh, 100px);
+  border-radius: 10px;
+}
+
+.teacher .note-name {
+  font-size: clamp(18px, 2.5vw, 34px);
+}
+
+.teacher .scale-button {
+  padding: 5px 12px;
+  font-size: clamp(18px, 2.2vw, 28px);
+}
+
+.teacher #instruction {
+  font-size: clamp(14px, 1.8vw, 24px);
+}
+
+#teacherPanel {
+  flex: 1;
+}
+
+/* 旋律のマス目 */
+
+#melodyGrid {
+  --columns: 12;
+
+  display: grid;
+  grid-template-columns:
+    minmax(42px, 70px)
+    repeat(var(--columns), minmax(0, 1fr));
+
+  grid-template-rows:
+    repeat(6, minmax(22px, 1fr))
+    22px;
+
+  gap: 4px;
+  height: clamp(190px, 38vh, 410px);
+  margin: 6px auto;
+  width: 100%;
+}
+
+.grid-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(12px, 1.6vw, 22px);
+  font-weight: 600;
+}
+
+.grid-cell {
+  min-width: 0;
+  background: #faf9f5;
+  border: 1px solid #c9d0d0;
+  border-radius: 5px;
+  transition:
+    background-color 0.15s,
+    opacity 0.15s;
+}
+
+.grid-cell.selected {
+  background: var(--cell-color);
+  border-color: #82999f;
+}
+
+.grid-cell.next-column {
+  border-color: #ac956b;
+  border-style: dashed;
+}
+
+.grid-cell.playing {
+  outline: 2px solid #849da9;
+  outline-offset: -2px;
+}
+
+.grid-cell.selected.playing {
+  filter: brightness(1.08);
+  box-shadow: inset 0 0 0 2px #ffffff;
+}
+
+.grid-number {
+  text-align: center;
+  color: var(--subtext);
+  font-size: clamp(10px, 1.1vw, 16px);
+}
+
+#progress {
+  text-align: center;
+  font-size: clamp(20px, 3vw, 36px);
+  font-weight: bold;
+  color: var(--text);
+  margin: 8px 0;
+}
+
+#teacherControls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+
+#startCollect {
+  background: #c2d8c5 !important;
+}
+
+#playMelody {
+  background: #bdd3e5 !important;
+}
+
+#teacherControls button:disabled {
+  opacity: 0.45;
+}
+
+#app:fullscreen {
+  overflow: auto;
+  background: var(--background);
+  max-width: none;
+}
+
+/* スマートフォン横画面 */
+
+@media (max-height: 520px) and (orientation: landscape) {
+
+  #app {
+    padding: 6px 12px;
+    gap: 6px;
+  }
+
+  h1 {
+    font-size: 22px;
+  }
+
+  header p {
+    display: none;
+  }
+
+  .scale-button {
+    padding: 4px 12px;
+    font-size: 20px;
+  }
+
+  #instruction {
+    font-size: 15px;
+  }
+
+  .note-button {
+    min-height: 100px;
+    height: 34vh;
+    border-radius: 10px;
+  }
+
+  .note-button .note-name {
+    font-size: 30px;
+  }
+
+  .settings {
+    padding: 2px 0;
+    gap: 7px;
+  }
+
+  .settings label {
+    font-size: 12px;
+  }
+
+  .settings button {
+    font-size: 11px;
+    padding: 6px 9px;
+  }
+
+  .settings input[type="range"] {
+    width: 90px;
+  }
+
+}
+
+/* スマートフォン縦画面 */
+
+@media (max-width: 550px) and (orientation: portrait) {
+
+  #app {
+    padding: 10px;
+  }
+
+  #keyboard {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .note-button {
+    min-height: 110px;
+  }
+
+  .note-button .note-name {
+    font-size: 28px;
+  }
+
+  .teacher #keyboard {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  #melodyGrid {
+    gap: 2px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .note-button,
+  .grid-cell {
+    transition: none;
+  }
+
+}

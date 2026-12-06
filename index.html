@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1">
+  <title>KUPI Melody</title>
+  <link rel="stylesheet" href="css/style.css?v=01">
+</head>
+
+<body>
+
+<main id="app">
+
+  <header>
+    <h1 id="title">みんなで せんりつを つくろう</h1>
+    <p id="subtitle">すきな おとを えらんでみよう</p>
+  </header>
+
+  <!-- 音階の選択 -->
+
+  <section id="scaleSelector" class="scale-selector">
+    <button class="scale-button active" data-scale="0">A</button>
+    <button class="scale-button" data-scale="1">B</button>
+    <button class="scale-button" data-scale="2">C</button>
+  </section>
+
+  <!-- 参加者への案内 -->
+
+  <div id="instruction">
+    おとを ならしてみよう
+  </div>
+
+  <!-- 投影用の旋律表示 -->
+
+  <section id="teacherPanel" hidden>
+
+    <div id="melodyGrid"></div>
+
+    <div id="progress">
+      0 / 12
+    </div>
+
+    <div id="teacherControls">
+
+      <button id="freeMode">自由に演奏</button>
+
+      <button id="startCollect">共同制作を始める</button>
+
+      <button id="finishCollect">制作終了</button>
+
+      <button id="playMelody">▶ さいせい</button>
+
+      <button id="undoNote">一音 戻す</button>
+
+      <button id="resetMelody">リセット</button>
+
+      <button id="fullscreen">全画面</button>
+
+    </div>
+
+    <div class="settings teacher-settings">
+
+      <label>
+        にんずう
+        <input type="number" id="participantCount"
+          min="1" max="24" value="12">
+      </label>
+
+      <label>
+        はやさ
+        <input type="range" id="tempo"
+          min="40" max="160" step="5" value="80">
+        <output id="tempoValue">80 BPM</output>
+      </label>
+
+    </div>
+
+  </section>
+
+  <!-- 音を選ぶボタン -->
+
+  <section id="keyboard"></section>
+
+  <!-- 音響設定 -->
+
+  <section class="settings">
+
+    <button id="audioStart">
+      おとを だす じゅんび
+    </button>
+
+    <label class="volume-setting">
+      おとの おおきさ
+      <input type="range" id="volume"
+        min="-42" max="-12" step="1" value="-24">
+      <output id="volumeValue">-24 dB</output>
+    </label>
+
+    <button id="muteSound">
+      おとを けす
+    </button>
+
+    <button id="stopSound">
+      ストップ
+    </button>
+
+  </section>
+
+  <footer>
+    <span id="connectionStatus">
+      せつぞくしています…
+    </span>
+    <span id="version">Ver.01</span>
+  </footer>
+
+</main>
+
+<script type="module" src="js/melody.js?v=01"></script>
+
+</body>
+</html>
