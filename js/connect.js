@@ -24,14 +24,14 @@ import {
 // Firebase設定
 // =====================================
 
-// この部分はクリスマスツリーの
-// connect.jsにあるfirebaseConfigを
-// そのままコピーしてください。
-
 const firebaseConfig = {
-
-  // 既存の設定をここにコピー
-
+  apiKey: "AIzaSyDQsEeffSj1RjMpFjQpoppF8TPiV7DUWnw",
+  authDomain: "kupi-christmas-tree.firebaseapp.com",
+  databaseURL: "https://kupi-christmas-tree-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "kupi-christmas-tree",
+  storageBucket: "kupi-christmas-tree.firebasestorage.app",
+  messagingSenderId: "33974413489",
+  appId: "1:33974413489:web:2b7922c87c18041b6dda90"
 };
 
 
