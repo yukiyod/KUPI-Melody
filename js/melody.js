@@ -1165,12 +1165,9 @@ async function playMelody() {
       flashNote(index);
 
       playNote(
-
-        SCALES[scale].midi[index],
-
-        Math.min(1.15, beat * 1.12)
-
-      );
+  SCALES[scale].midi[index],
+  1.3
+);
 
     }, 100 + column * beat * 1000);
 
